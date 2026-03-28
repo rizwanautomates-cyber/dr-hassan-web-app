@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "ashrafrizwan341@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidAppointment(data) {
+      return data.patientName is string && data.patientName.size() > 0 && data.patientName.size() < 100 &&
+             data.parentName is string && data.parentName.size() > 0 && data.parentName.size() < 100 &&
+             data.phoneNumber is string && data.phoneNumber.size() > 5 && data.phoneNumber.size() < 20 &&
+             data.childAge is string && data.childAge.size() > 0 && data.childAge.size() < 20 &&
+             data.problemDescription is string && data.problemDescription.size() < 1000 &&
+             data.preferredDate is string && data.preferredTime is string &&
+             data.status in ['pending', 'completed'] &&
+             data.createdAt is number;
+    }
+
+    function isValidMessage(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.email is string && data.email.size() > 5 && data.email.size() < 100 &&
+             data.message is string && data.message.size() > 0 && data.message.size() < 2000 &&
+             data.createdAt is number;
+    }
+
+    // Appointments
+    match /appointments/{appointmentId} {
+      allow read, delete, update: if isAdmin();
+      allow create: if true && isValidAppointment(request.resource.data);
+    }
+
+    // Messages
+    match /messages/{messageId} {
+      allow read, delete: if isAdmin();
+      allow create: if true && isValidMessage(request.resource.data);
+    }
+  }
+}

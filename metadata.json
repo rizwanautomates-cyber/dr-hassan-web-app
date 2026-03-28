@@ -1,0 +1,7 @@
+{
+  "name": "Dr. Hassan Mahmud - Pediatric Surgeon",
+  "description": "Professional medical website for Dr. Hassan Mahmud, a Consultant Pediatric & Neonatal Surgeon in Gujrat, Pakistan. Features appointment booking, patient portal, and admin management.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

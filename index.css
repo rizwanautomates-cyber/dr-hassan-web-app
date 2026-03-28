@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Logo Palette */
+  --color-primary: #1D3557; /* Dark Blue */
+  --color-secondary: #457B9D; /* Medium Blue */
+  --color-accent: #A8DADC; /* Light Blue/Teal */
+  --color-highlight: #E63946; /* Accent Red */
+  --color-paper: #F1FAEE; /* Off-white background */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-primary antialiased bg-paper;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-secondary text-white px-6 py-3 rounded-full font-bold hover:bg-primary transition-all shadow-lg shadow-secondary/20;
+  }
+}
